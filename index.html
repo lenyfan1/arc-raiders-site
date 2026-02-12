@@ -3,81 +3,99 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Outil Arc Raiders</title>
+    <title>Outil Arc Raiders – Edition dynamique</title>
+    <!-- Leaflet maps library -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-sA+Kv+CQ5WM7bS6C5p+3YOOfeLrjEQp3ShzG4NfEO30=" crossorigin=""/>
+    <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-o9N1jR0kTyZbAEj8HE9AJSChXdsmIVzE9i5VqtnfJnM=" crossorigin=""></script>
+    <!-- Chart.js for market graph -->
+    <script defer src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Custom styles -->
     <link rel="stylesheet" href="style.css">
+    <!-- Custom behaviour -->
     <script defer src="script.js"></script>
 </head>
 <body>
     <header>
-        <h1>Outil Arc Raiders</h1>
+        <h1>Outil Arc Raiders</h1>
         <nav>
             <ul>
-                <li><a href="#carte">Carte & Itinéraires</a></li>
-                <li><a href="#inventaire">Inventaire & Recyclage</a></li>
+                <li><a href="#carte">Carte & Itinéraires</a></li>
+                <li><a href="#inventaire">Inventaire & Recyclage</a></li>
                 <li><a href="#marche">Marché</a></li>
-                <li><a href="#quetes">Quêtes & Projets</a></li>
+                <li><a href="#quetes">Quêtes & Projets</a></li>
                 <li><a href="#escouade">Escouade</a></li>
-                <li><a href="#notifications">Notifications</a></li>
+                <li><a href="#notifications">Actualités</a></li>
+                <li><a href="#stats">Stats Embark</a></li>
             </ul>
         </nav>
     </header>
 
     <main>
+        <!-- Carte interactive -->
         <section id="carte">
-            <h2>Carte & Itinéraires</h2>
-            <p>Section en développement. Ici, vous pourrez planifier des itinéraires optimisés selon vos objectifs.</p>
+            <h2>Carte & Itinéraires</h2>
+            <div id="map"></div>
+            <div id="map-controls">
+                <button id="resetPath">Réinitialiser l’itinéraire</button>
+            </div>
         </section>
+
+        <!-- Inventaire et recyclage -->
         <section id="inventaire">
-            <h2>Inventaire &amp; Recyclage</h2>
-            <p>Gérez votre inventaire, comparez la valeur de revente et les ressources obtenues, et obtenez une recommandation personnalisée.</p>
-            <input type="text" id="itemSearch" placeholder="Rechercher un objet..." oninput="filterItems()">
+            <h2>Inventaire & Recyclage</h2>
+            <input type="text" id="itemSearch" placeholder="Rechercher un objet…" oninput="filterItems()">
             <table id="itemsTable">
                 <thead>
                     <tr>
                         <th>Nom</th>
-                        <th>Prix PNJ</th>
-                        <th>Prix Marché</th>
-                        <th>Matériau recyclé</th>
+                        <th>PNJ (€)</th>
+                        <th>Marché (€)</th>
+                        <th>Recyclage</th>
                         <th>Recommandation</th>
                     </tr>
                 </thead>
                 <tbody></tbody>
             </table>
         </section>
+
+        <!-- Marché -->
         <section id="marche">
             <h2>Marché</h2>
-            <p>Visualisez l'évolution des prix et comparez la valeur PNJ, la valeur entre joueurs et la valeur en recyclage.</p>
-            <canvas id="marketChart" width="600" height="400"></canvas>
+            <canvas id="marketChart"></canvas>
         </section>
+
+        <!-- Quêtes -->
         <section id="quetes">
-            <h2>Quêtes &amp; Projets</h2>
-            <p>Recherchez vos quêtes et suivez votre progression.</p>
-            <input type="text" id="questSearch" placeholder="Rechercher une quête..." oninput="filterQuests()">
+            <h2>Quêtes & Projets</h2>
+            <input type="text" id="questSearch" placeholder="Rechercher une quête…" oninput="filterQuests()">
             <ul id="questList"></ul>
         </section>
+
+        <!-- Escouade -->
         <section id="escouade">
-            <h2>Synergie d'Escouade</h2>
-            <p>Planifiez des builds complémentaires pour votre équipe.</p>
-            <p>Section en développement.</p>
+            <h2>Synergie d’Escouade</h2>
+            <p>Développez des builds complémentaires pour votre équipe. Cette section sera étoffée prochainement.</p>
         </section>
+
+        <!-- Notifications / Actualités -->
         <section id="notifications">
-            <h2>Notifications &amp; Événements</h2>
-            <p>Restez informé des événements en cours et des conditions météorologiques spéciales.</p>
-            <button onclick="subscribeNotifications()">S'abonner aux notifications</button>
+            <h2>Actualités en temps réel</h2>
+            <p>Suivez les événements en cours et recevez des informations dynamiques. Les données ci‑dessous sont mises à jour automatiquement toutes les 30 secondes.</p>
+            <ul id="newsList"></ul>
         </section>
 
         <!-- Stats Embark -->
         <section id="stats">
-            <h2>Statistiques Embark</h2>
-            <p>Entrez votre nom d'utilisateur Embark pour voir vos statistiques (prototype).</p>
-            <input type="text" id="username" placeholder="Nom d'utilisateur Embark...">
-            <button onclick="loadStats()">Charger les stats</button>
+            <h2>Statistiques Embark (prototype)</h2>
+            <p>Entrez votre nom d’utilisateur Embark pour consulter vos statistiques personnelles. Cette fonctionnalité simulée sera remplacée par une intégration officielle dès qu’une API sera disponible.</p>
+            <input type="text" id="username" placeholder="Nom d’utilisateur Embark…">
+            <button id="loadStatsBtn">Charger les stats</button>
             <div id="statsResult"></div>
         </section>
     </main>
 
     <footer>
-        <p>&copy; 2026 Outil Arc Raiders - Prototype</p>
+        <p>© 2026 Outil Arc Raiders – Prototype interactif amélioré</p>
     </footer>
 </body>
 </html>
